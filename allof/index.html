@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز الألعاب والتحديات | اختار لعبتك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d1a;
+      --card-bg: rgba(18, 26, 48, 0.85);
+      --card-border: rgba(148, 163, 184, 0.2);
+      --gold: #fbbf24;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --orange: #fb923c;
+      --rose: #fb7185;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.35;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #7c3aed;
+      top: -80px;
+      right: -60px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #0284c7;
+      bottom: -80px;
+      left: -60px;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: #d97706;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: -7s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.12); }
+    }
+
+    .hub-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1000px;
+      background: rgba(13, 19, 36, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+      animation: containerEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes containerEnter {
+      from { opacity: 0; transform: translateY(22px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hub-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
+      50% { box-shadow: 0 0 18px rgba(251, 191, 36, 0.28); }
+    }
+
+    .hub-header h1 {
+      font-size: clamp(1.65rem, 4.2vw, 2.4rem);
+      font-weight: 900;
+      background: linear-gradient(to left, var(--cyan), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hub-header p {
+      color: var(--text-muted);
+      font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #090d1a;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.3);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .game-card {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      animation: cardUp 0.55s ease backwards;
+    }
+
+    .game-card:nth-child(1) { animation-delay: 0.06s; --card-accent: var(--emerald); }
+    .game-card:nth-child(2) { animation-delay: 0.12s; --card-accent: var(--orange); }
+    .game-card:nth-child(3) { animation-delay: 0.18s; --card-accent: var(--violet); }
+    .game-card:nth-child(4) { animation-delay: 0.24s; --card-accent: var(--cyan); }
+    .game-card:nth-child(5) { animation-delay: 0.30s; --card-accent: var(--rose); }
+
+    @keyframes cardUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, color-mix(in srgb, var(--card-accent) 22%, transparent), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .game-card:hover {
+      transform: translateY(-7px) scale(1.015);
+      border-color: var(--card-accent);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 22px color-mix(in srgb, var(--card-accent) 28%, transparent);
+    }
+
+    .game-card:hover::before {
+      opacity: 1;
+    }
+
+    .game-card:hover .game-icon {
+      transform: scale(1.15) rotate(-5deg);
+    }
+
+    .game-icon {
+      font-size: 2.6rem;
+      line-height: 1.1;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: floatIcon 3.2s ease-in-out infinite;
+    }
+
+    .game-card:nth-child(even) .game-icon {
+      animation-delay: -1.6s;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .game-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--card-accent);
+      border: 1px solid color-mix(in srgb, var(--card-accent) 40%, transparent);
+    }
+
+    .game-card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .game-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .play-btn {
+      margin-top: auto;
+      padding-top: 10px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: var(--card-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.25s ease;
+    }
+
+    .game-card:hover .play-btn {
+      transform: translateX(-4px);
+    }
+
+    .game-card.hidden {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .hub-wrapper {
+        padding: 22px 14px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="hub-wrapper">
+    <header class="hub-header">
+      <div class="badge-pill">⚡ 100 سؤال لكل تحدي + نظام عقاب</div>
+      <h1>اختار اللعبة اللي عايز تبدأها 🎮🔥</h1>
+      <p>حدّد نوع التحدي من الاختيارات تحت وهتفتحلك اللعبة فوراً</p>
+    </header>
+
+    <div class="controls-bar" id="filter-bar">
+      <button type="button" class="filter-btn active" data-filter="all">🌟 كل الألعاب (5)</button>
+      <button type="button" class="filter-btn" data-filter="knowledge">🧠 ثقافة وأماكن</button>
+      <button type="button" class="filter-btn" data-filter="lifestyle">🍳 طبخ وستايل</button>
+      <button type="button" class="filter-btn" data-filter="sports">⚽ رياضة</button>
+    </div>
+
+    <section class="games-grid" id="games-grid">
+      <a href="./games/places/place.html" class="game-card" data-group="knowledge">
+        <span class="game-icon">🗺️</span>
+        <span class="game-tag">100 سؤال • عقاب</span>
+        <h2>تحدي الأماكن والمعالم</h2>
+        <p>دول، مدن، عواصم، ومعالم سياحية من السهل للصعب جداً.</p>
+        <span class="play-btn">ادخل اللعبة ←</span>
+      </a>
+
+      <a href="./games/food/kitchen.html" class="game-card" data-group="lifestyle">
+        <span class="game-icon">👨‍🍳</span>
+        <span class="game-tag">100 سؤال • عقاب</span>
+        <h2>تحدي الطبخ والمطبخ</h2>
+        <p>مكونات، وصفات، وتقنيات طبخ من المبتدئ للشيف المحترف.</p>
+        <span class="play-btn">ادخل اللعبة ←</span>
+      </a>
+
+      <a href="./games/general/general.html" class="game-card" data-group="knowledge">
+        <span class="game-icon">🧠</span>
+        <span class="game-tag">100 سؤال • عقاب</span>
+        <h2>تحدي المعلومات العامة</h2>
+        <p>أسئلة متنوعة في العلوم والتاريخ والثقافة بمستويات متدرجة.</p>
+        <span class="play-btn">ادخل اللعبة ←</span>
+      </a>
+
+      <a href="./games/sports/football.html" class="game-card" data-group="sports">
+        <span class="game-icon">⚽</span>
+        <span class="game-tag">100 سؤال • عقاب</span>
+        <h2>تحدي كرة القدم</h2>
+        <p>بطولات، أندية، ولاعبين في تحدي حماسي بين الأصحاب.</p>
+        <span class="play-btn">ادخل اللعبة ←</span>
+      </a>
+
+      <a href="./games/makeup/makeup.html" class="game-card" data-group="lifestyle">
+        <span class="game-icon">💄</span>
+        <span class="game-tag">100 سؤال • عقاب</span>
+        <h2>تحدي الميك أب والجمال</h2>
+        <p>أدوات، أساسيات، وتكنيكات التجميل بتدرج واضح في الصعوبة.</p>
+        <span class="play-btn">ادخل اللعبة ←</span>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const gameCards = document.querySelectorAll(".game-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const selectedGroup = btn.dataset.filter;
+
+        gameCards.forEach((card) => {
+          const matches = selectedGroup === "all" || card.dataset.group === selectedGroup;
+          card.classList.toggle("hidden", !matches);
+
+          if (matches) {
+            card.style.animation = "none";
+            card.offsetHeight;
+            card.style.animation = "cardUp 0.4s ease forwards";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

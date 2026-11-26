@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي الطبخ والمطبخ | 100 سؤال</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="food.css" />
+</head>
+<body>
+
+  <div class="container">
+    <!-- 1. شاشة الإعدادات -->
+    <div id="setup-screen" class="screen active">
+      <h1>تحدي الطبخ والمطبخ 👨‍🍳🔥</h1>
+      <p class="subtitle">100 سؤال طبخ ومطبخ متنوعين + أسئلة صعبة جداً بـ 20 نقطة!</p>
+
+      <div class="section-title">👥 اللاعبون (من 2 إلى 6 لاعبين):</div>
+      <div id="players-container" class="players-list"></div>
+      <button type="button" id="add-player-btn" class="btn btn-secondary" onclick="addPlayerInput()">+ إضافة لاعب</button>
+
+      <div class="section-title">🔄 عدد الأسئلة لكل لاعب:</div>
+      <div class="grid-options" id="rounds-options">
+        <div class="option-card selected" data-val="3">3 أسئلة (سريع)</div>
+        <div class="option-card" data-val="5">5 أسئلة (متوسط)</div>
+        <div class="option-card" data-val="7">7 أسئلة (طويل)</div>
+      </div>
+
+      <button type="button" class="btn btn-start" onclick="startGame()">ابدأ التحدي 🚀</button>
+    </div>
+
+    <!-- 2. شاشة اللعب -->
+    <div id="game-screen" class="screen">
+      <div id="scoreboard" class="scoreboard"></div>
+
+      <div class="game-header">
+        <div class="turn-badge" id="turn-indicator">دور: لاعب 1</div>
+        <div id="round-indicator" class="round-text">سؤال 1 من 6</div>
+        <div class="timer-box" id="timer-display">20 ث</div>
+      </div>
+
+      <div class="question-box">
+        <div class="question-meta">
+          <span class="category-tag" id="question-category">👨‍🍳 الطبخ والمطبخ</span>
+          <span class="points-tag" id="question-points">10 نقاط</span>
+        </div>
+        <div class="question-text" id="question-text">نص السؤال يظهر هنا...</div>
+      </div>
+
+      <div class="lifelines-bar">
+        <button type="button" class="lifeline-btn" id="btn-5050" onclick="useFiftyFifty()">✂️ حذف إجابتين</button>
+        <button type="button" class="lifeline-btn" id="btn-swap" onclick="useSwapQuestion()">🔄 تبديل السؤال</button>
+        <button type="button" class="lifeline-btn" id="btn-pass" onclick="openPassModal()">👉 تحويل لحد تاني</button>
+      </div>
+
+      <div class="answers-grid" id="answers-container"></div>
+      <div class="feedback-bar" id="feedback-bar"></div>
+    </div>
+
+    <!-- 3. شاشة النتائج والعقاب -->
+    <div id="end-screen" class="screen">
+      <h1>🏁 نهاية التحدي!</h1>
+      <p class="subtitle">الترتيب النهائي للنقاط</p>
+
+      <div id="ranking-list" class="ranking-list"></div>
+
+      <div class="punishment-card">
+        <h3 id="loser-title">😱 صاحب أقل نقاط: ...</h3>
+        <div class="punishment-text" id="punishment-text">...</div>
+        <button type="button" class="btn btn-secondary" onclick="pickRandomPunishment()">🎲 غيّر العقاب</button>
+      </div>
+
+      <button type="button" class="btn btn-start" onclick="resetToSetup()">لعب جولة جديدة 🔁</button>
+    </div>
+  </div>
+
+  <!-- نافذة اختيار لاعب لتحويل السؤال إليه -->
+  <div id="pass-modal" class="modal-overlay">
+    <div class="modal-box">
+      <h3>👉 حوّل السؤال لمين؟</h3>
+      <p class="modal-note">
+        لو جاوب صح هياخد نقاط السؤال كاملة، ولو غلط هيتخصم منه -5 نقاط!
+      </p>
+      <div id="pass-targets" class="pass-targets"></div>
+      <button type="button" class="btn btn-secondary" onclick="closePassModal()">إلغاء</button>
+    </div>
+  </div>
+
+  <script src="kitchen.js"></script>
+</body>
+</html>
